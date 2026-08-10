@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Klinik Kecantikan - Membership & Register</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    </style>
+</head>
+<body class="bg-rose-50/30 text-gray-800 antialiased min-h-screen flex flex-col justify-between">
+
+    <!-- NAVBAR -->
+    <nav class="bg-white border-b border-rose-100 sticky top-0 z-50 shadow-sm">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+            <div class="flex items-center space-x-2 cursor-pointer" onclick="showPage('home')">
+                <span class="text-2xl">🌸</span>
+                <div>
+                    <span class="font-bold text-xl tracking-wider text-rose-600 block leading-tight">ELEGANCE</span>
+                    <span class="text-[10px] text-gray-400 tracking-widest uppercase">Beauty & Aesthetic</span>
+                </div>
+            </div>
+
+            <div class="hidden md:flex items-center space-x-8 font-medium text-gray-600">
+                <button onclick="showPage('home')" id="nav-home" class="hover:text-rose-600 transition">Home</button>
+                <button onclick="showPage('product')" id="nav-product" class="hover:text-rose-600 transition">Produk</button>
+                <a href="#" class="hover:text-rose-600 transition">Treatment</a>
+                <a href="#" class="hover:text-rose-600 transition">Membership</a>
+            </div>
+
+            <div>
+                <button id="btn-nav-login" onclick="openLoginModal()" class="px-6 py-2 rounded-full border-2 border-rose-500 text-rose-600 font-semibold hover:bg-rose-50 transition">
+                    Login Member
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ================= PAGE 1: HOME ================= -->
+    <main id="page-home" class="block">
+        <!-- HERO BANNER -->
+        <section class="bg-gradient-to-b from-rose-100/60 to-rose-50/20 py-20 px-6 text-center">
+            <div class="max-w-3xl mx-auto">
+                <span class="inline-block bg-white text-rose-600 text-xs font-bold px-4 py-1.5 rounded-full uppercase tracking-widest shadow-sm mb-4">
+                    VIP Privilege
+                </span>
+                <h1 class="text-4xl md:text-5xl font-extrabold text-gray-900 leading-tight mb-4">
+                    Become Our Beauty Member
+                </h1>
+                <p class="text-lg text-gray-600 mb-8 max-w-xl mx-auto">
+                    Dapatkan diskon • Point Reward • Promo Birthday • Member Exclusive
+                </p>
+                <!-- TOMBOL PINDAH KE REGISTER & LOGIN -->
+                <div class="flex flex-wrap justify-center gap-4">
+                    <button id="btn-daftar-sekarang" onclick="showPage('register')" class="bg-rose-500 hover:bg-rose-600 text-white font-bold text-base px-8 py-3.5 rounded-full shadow-lg shadow-rose-200 transition transform hover:-translate-y-0.5">
+                        Daftar Sekarang
+                    </button>
+                    <button onclick="openLoginModal()" class="bg-white hover:bg-rose-50 text-rose-600 border border-rose-200 font-bold text-base px-8 py-3.5 rounded-full shadow-sm transition transform hover:-translate-y-0.5">
+                        Cek Kartu Digital
+                    </button>
+                    <button onclick="showPage('product')" class="bg-rose-100 hover:bg-rose-200 text-rose-700 font-bold text-base px-8 py-3.5 rounded-full shadow-sm transition transform hover:-translate-y-0.5">
+                        Lihat Produk
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- BENEFIT MEMBERSHIP -->
+        <section class="py-16 px-6 max-w-6xl mx-auto">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-gray-900 mb-2">Benefit Membership</h2>
+                <p class="text-gray-500 text-sm">Nikmati berbagai keuntungan eksklusif khusus untuk perawatan kecantikan Anda</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-white p-6 rounded-2xl border border-rose-100 shadow-sm text-center">
+                    <div class="w-12 h-12 bg-rose-100 text-rose-600 rounded-full flex items-center justify-center mx-auto mb-4 font-bold text-xl">✓</div>
+                    <h3 class="font-bold text-gray-800 text-lg mb-1">Diskon Setiap Treatment</h3>
+                </div>
+                <div class="bg-white p-6 rounded-2xl border border-rose-100 shadow-sm text-center">
+                    <div class="w-12 h-12 bg-rose-100 text-rose-600 rounded-full flex items-center justify-center mx-auto mb-4 font-bold text-xl">✓</div>
+                    <h3 class="font-bold text-gray-800 text-lg mb-1">Point Reward</h3>
+                </div>
+                <div class="bg-white p-6 rounded-2xl border border-rose-100 shadow-sm text-center">
+                    <div class="w-12 h-12 bg-rose-100 text-rose-600 rounded-full flex items-center justify-center mx-auto mb-4 font-bold text-xl">✓</div>
+                    <h3 class="font-bold text-gray-800 text-lg mb-1">Birthday Gift</h3>
+                </div>
+                <div class="bg-white p-6 rounded-2xl border border-rose-100 shadow-sm text-center">
+                    <div class="w-12 h-12 bg-rose-100 text-rose-600 rounded-full flex items-center justify-center mx-auto mb-4 font-bold text-xl">✓</div>
+                    <h3 class="font-bold text-gray-800 text-lg mb-1">Priority Booking</h3>
+                </div>
+                <div class="bg-white p-6 rounded-2xl border border-rose-100 shadow-sm text-center md:col-span-2">
+                    <div class="w-12 h-12 bg-rose-100 text-rose-600 rounded-full flex items-center justify-center mx-auto mb-4 font-bold text-xl">✓</div>
+                    <h3 class="font-bold text-gray-800 text-lg mb-1">Promo Khusus Member</h3>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ================= PAGE 2: REGISTER FORM ================= -->
+    <main id="page-register" class="hidden py-12 px-6">
+        <div class="max-w-2xl mx-auto bg-white p-8 md:p-10 rounded-3xl border border-rose-100 shadow-xl shadow-rose-100/50">
+            <div class="text-center mb-8">
+                <span class="bg-rose-100 text-rose-600 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Form Pendaftaran</span>
+                <h2 class="text-2xl md:text-3xl font-bold text-gray-900 mt-2">Registrasi Beauty Member</h2>
+                <p class="text-gray-500 text-sm mt-1">Lengkapi data Anda untuk mengaktifkan keanggotaan</p>
+            </div>
+
+            <!-- FORM AUTOMATION -->
+            <form id="registerForm" onsubmit="handleRegister(event)" class="space-y-5">
+                <!-- Nama Lengkap -->
+                <div>
+                    <label for="fullName" class="block text-sm font-semibold text-gray-700 mb-1">Nama Lengkap</label>
+                    <input type="text" id="fullName" name="fullName" required placeholder="Masukkan nama lengkap" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-rose-400">
+                </div>
+
+                <!-- Tanggal Lahir & Jenis Kelamin -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label for="birthDate" class="block text-sm font-semibold text-gray-700 mb-1">Tanggal Lahir</label>
+                        <input type="date" id="birthDate" name="birthDate" required class="w-full px-4 py-2.5 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-rose-400">
+                    </div>
+                    <div>
+                        <label for="gender" class="block text-sm font-semibold text-gray-700 mb-1">Jenis Kelamin</label>
+                        <select id="gender" name="gender" required class="w-full px-4 py-2.5 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-rose-400">
+                            <option value="">Pilih Jenis Kelamin</option>
+                            <option value="perempuan">Perempuan</option>
+                            <option value="laki-laki">Laki-laki</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Nomor HP & Email -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label for="phone" class="block text-sm font-semibold text-gray-700 mb-1">Nomor HP</label>
+                        <input type="tel" id="phone" name="phone" required placeholder="08xxxxxxxxxx" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-rose-400">
+                    </div>
+                    <div>
+                        <label for="email" class="block text-sm font-semibold text-gray-700 mb-1">Email</label>
+                        <input type="email" id="email" name="email" required placeholder="email@domain.com" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-rose-400">
+                    </div>
+                </div>
+
+                <!-- Alamat -->
+                <div>
+                    <label for="address" class="block text-sm font-semibold text-gray-700 mb-1">Alamat</label>
+                    <textarea id="address" name="address" rows="2" required placeholder="Alamat lengkap rumah Anda" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-rose-400"></textarea>
+                </div>
+
+                <!-- Password & Konfirmasi Password -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label for="password" class="block text-sm font-semibold text-gray-700 mb-1">Password</label>
+                        <input type="password" id="password" name="password" required placeholder="••••••••" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-rose-400">
+                    </div>
+                    <div>
+                        <label for="confirmPassword" class="block text-sm font-semibold text-gray-700 mb-1">Konfirmasi Password</label>
+                        <input type="password" id="confirmPassword" name="confirmPassword" required placeholder="••••••••" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-rose-400">
+                    </div>
+                </div>
+
+                <!-- Checkbox Syarat & Ketentuan -->
+                <div class="flex items-center space-x-3 pt-2">
+                    <input type="checkbox" id="agreeTerms" name="agreeTerms" required class="w-5 h-5 text-rose-600 rounded border-gray-300 focus:ring-rose-500">
+                    <label for="agreeTerms" class="text-sm text-gray-600">Saya setuju dengan syarat dan ketentuan</label>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" id="btn-submit-register" class="w-full bg-rose-500 hover:bg-rose-600 text-white font-bold py-3.5 rounded-full shadow-lg shadow-rose-200 transition mt-4">
+                    Daftar Member
+                </button>
+            </form>
+        </div>
+    </main>
+
+    <!-- ================= PAGE 3: PRODUCT DISPLAY ================= -->
+    <main id="page-product" class="hidden py-12 px-6 max-w-7xl mx-auto w-full">
+        <div class="text-center mb-12">
+            <span class="bg-rose-100 text-rose-600 text-xs font-bold px-4 py-1.5 rounded-full uppercase tracking-widest shadow-sm">
+                Beauty Care Products
+            </span>
+            <h2 class="text-3xl md:text-4xl font-extrabold text-gray-900 mt-3 mb-2">Koleksi Produk Kecantikan</h2>
+            <p class="text-gray-500 text-sm max-w-xl mx-auto">Formulasi terbaik untuk merawat dan menutrisi kulit Anda setiap hari</p>
+        </div>
+
+       <!-- GRID KONTEN PRODUK -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+    <!-- PRODUK 1 -->
+    <div class="bg-white rounded-3xl border border-rose-100 shadow-sm hover:shadow-md transition overflow-hidden group flex flex-col justify-between">
+        <div>
+            <div class="relative bg-rose-50 overflow-hidden aspect-square flex items-center justify-center">
+                <img src="/serum/serum (1).png" alt="Glowing Serum" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" onerror="this.src='https://via.placeholder.com/400x400/fff1f2/e11d48?text=Foto+Produk+1'">
+                <span class="absolute top-3 left-3 bg-amber-400 text-gray-900 text-[10px] font-black px-2.5 py-1 rounded-full uppercase tracking-wider">Best Seller</span>
+            </div>
+            <div class="p-5">
+                <span class="text-xs text-rose-500 font-semibold uppercase tracking-wider">Serum</span>
+                <h3 class="font-bold text-gray-800 text-lg mt-1 mb-1">Dexskin Spot Free Serum</h3>
+                <p class="text-gray-500 text-xs line-clamp-2">Mencerahkan kulit kusam, menyamarkan noda hitam, dan memberikan kelembapan ekstra.</p>
+            </div>
+        </div>
+        <div class="p-5 pt-0 flex items-center justify-between mt-2 border-t border-rose-50/50">
+            <div>
+                <span class="text-xs text-gray-400 block line-through">Rp 250.000</span>
+                <span class="text-lg font-bold text-rose-600">Rp 199.000</span>
+            </div>
+            <button onclick="addToCart('Dexskin Spot Free Serum', 199000)" class="px-4 py-2 bg-rose-500 hover:bg-rose-600 text-white font-semibold text-xs rounded-full transition">
+    + Keranjang
+</button>
+        </div>
+    </div>
+
+    <!-- PRODUK 2 -->
+    <div class="bg-white rounded-3xl border border-rose-100 shadow-sm hover:shadow-md transition overflow-hidden group flex flex-col justify-between">
+        <div>
+            <div class="relative bg-rose-50 overflow-hidden aspect-square flex items-center justify-center">
+                <img src="/serum/serum (2).png" alt="Facial Wash" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" onerror="this.src='https://via.placeholder.com/400x400/fff1f2/e11d48?text=Foto+Produk+2'">
+            </div>
+            <div class="p-5">
+                <span class="text-xs text-rose-500 font-semibold uppercase tracking-wider">Serum</span>
+                <h3 class="font-bold text-gray-800 text-lg mt-1 mb-1">Dexskin Anti-Aging Serum</h3>
+                <p class="text-gray-500 text-xs line-clamp-2">Membersihkan kotoran hingga ke pori tanpa membuat kulit terasa kering atau tertarik.</p>
+            </div>
+        </div>
+        <div class="p-5 pt-0 flex items-center justify-between mt-2 border-t border-rose-50/50">
+            <div>
+                <span class="text-xs text-gray-400 block line-through">Rp 120.000</span>
+                <span class="text-lg font-bold text-rose-600">Rp 95.000</span>
+            </div>
+           <button onclick="addToCart('Dexskin Anti-Aging Serum', 95000)" class="px-4 py-2 bg-rose-500 hover:bg-rose-600 text-white font-semibold text-xs rounded-full transition">
+    + Keranjang
+</button>
+        </div>
+    </div>
+
+    <!-- PRODUK 3 -->
+    <div class="bg-white rounded-3xl border border-rose-100 shadow-sm hover:shadow-md transition overflow-hidden group flex flex-col justify-between">
+        <div>
+            <div class="relative bg-rose-50 overflow-hidden aspect-square flex items-center justify-center">
+                <img src="/serum/serum (3).png" alt="Day Cream" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" onerror="this.src='https://via.placeholder.com/400x400/fff1f2/e11d48?text=Foto+Produk+3'">
+                <span class="absolute top-3 left-3 bg-rose-500 text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider">SPF 50 PA++++</span>
+            </div>
+            <div class="p-5">
+                <span class="text-xs text-rose-500 font-semibold uppercase tracking-wider">Serum</span>
+                <h3 class="font-bold text-gray-800 text-lg mt-1 mb-1">Dexskin Brightening Serum</h3>
+                <p class="text-gray-500 text-xs line-clamp-2">Melindungi kulit dari sinar UV A/UV B dan memberikan efek tone-up alami seketika.</p>
+            </div>
+        </div>
+        <div class="p-5 pt-0 flex items-center justify-between mt-2 border-t border-rose-50/50">
+            <div>
+                <span class="text-xs text-gray-400 block line-through">Rp 180.000</span>
+                <span class="text-lg font-bold text-rose-600">Rp 145.000</span>
+            </div>
+            <button onclick="addToCart('Dexskin Brightening Serum', 145000)" class="px-4 py-2 bg-rose-500 hover:bg-rose-600 text-white font-semibold text-xs rounded-full transition">
+    + Keranjang
+</button>
+        </div>
+    </div>
+
+    <!-- PRODUK 4 -->
+    <div class="bg-white rounded-3xl border border-rose-100 shadow-sm hover:shadow-md transition overflow-hidden group flex flex-col justify-between">
+        <div>
+            <div class="relative bg-rose-50 overflow-hidden aspect-square flex items-center justify-center">
+                <img src="/serum/serum (4).png" alt="Night Repair Cream" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" onerror="this.src='https://via.placeholder.com/400x400/fff1f2/e11d48?text=Foto+Produk+4'">
+            </div>
+            <div class="p-5">
+                <span class="text-xs text-rose-500 font-semibold uppercase tracking-wider">Serum</span>
+                <h3 class="font-bold text-gray-800 text-lg mt-1 mb-1">Dexskin Acne Serum</h3>
+                <p class="text-gray-500 text-xs line-clamp-2">Memperbaiki skin barrier dan meregenerasi sel kulit secara maksimal saat Anda tidur.</p>
+            </div>
+        </div>
+        <div class="p-5 pt-0 flex items-center justify-between mt-2 border-t border-rose-50/50">
+            <div>
+                <span class="text-xs text-gray-400 block line-through">Rp 210.000</span>
+                <span class="text-lg font-bold text-rose-600">Rp 165.000</span>
+            </div>
+            <button onclick="addToCart('Dexskin Acne Serum', 165000)" class="px-4 py-2 bg-rose-500 hover:bg-rose-600 text-white font-semibold text-xs rounded-full transition">
+    + Keranjang
+</button>
+        </div>
+    </div>
+
+    <!-- PRODUK 5 -->
+    <div class="bg-white rounded-3xl border border-rose-100 shadow-sm hover:shadow-md transition overflow-hidden group flex flex-col justify-between">
+        <div>
+            <div class="relative bg-rose-50 overflow-hidden aspect-square flex items-center justify-center">
+                <img src="/facial wash/facial wash (1).png" alt="Milk Cleanser" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" onerror="this.src='https://via.placeholder.com/400x400/fff1f2/e11d48?text=Foto+Produk+5'">
+            </div>
+            <div class="p-5">
+                <span class="text-xs text-rose-500 font-semibold uppercase tracking-wider">Facial Wash</span>
+                <h3 class="font-bold text-gray-800 text-lg mt-1 mb-1">Dexskin Milk Cleanser</h3>
+                <p class="text-gray-500 text-xs line-clamp-2">Memperbaiki skin barrier dan meregenerasi sel kulit secara maksimal saat Anda tidur.</p>
+            </div>
+        </div>
+        <div class="p-5 pt-0 flex items-center justify-between mt-2 border-t border-rose-50/50">
+            <div>
+                <span class="text-xs text-gray-400 block line-through">Rp 210.000</span>
+                <span class="text-lg font-bold text-rose-600">Rp 165.000</span>
+            </div>
+           <button onclick="addToCart('Dexskin Milk Cleanser', 165000)" class="px-4 py-2 bg-rose-500 hover:bg-rose-600 text-white font-semibold text-xs rounded-full transition">
+    + Keranjang
+</button>
+        </div>
+    </div>
+
+    <!-- PRODUK 6 -->
+    <div class="bg-white rounded-3xl border border-rose-100 shadow-sm hover:shadow-md transition overflow-hidden group flex flex-col justify-between">
+        <div>
+            <div class="relative bg-rose-50 overflow-hidden aspect-square flex items-center justify-center">
+                <img src="/facial wash/facial wash (2).png" alt="Gentle Foaming" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" onerror="this.src='https://via.placeholder.com/400x400/fff1f2/e11d48?text=Foto+Produk+6'">
+            </div>
+            <div class="p-5">
+                <span class="text-xs text-rose-500 font-semibold uppercase tracking-wider">Facial Wash</span>
+                <h3 class="font-bold text-gray-800 text-lg mt-1 mb-1">Dexskin Gentle Foaming Facial Wash</h3>
+                <p class="text-gray-500 text-xs line-clamp-2">Memperbaiki skin barrier dan meregenerasi sel kulit secara maksimal saat Anda tidur.</p>
+            </div>
+        </div>
+        <div class="p-5 pt-0 flex items-center justify-between mt-2 border-t border-rose-50/50">
+            <div>
+                <span class="text-xs text-gray-400 block line-through">Rp 210.000</span>
+                <span class="text-lg font-bold text-rose-600">Rp 165.000</span>
+            </div>
+          <button onclick="addToCart('Dexskin Gentle Foaming Facial Wash', 165000)" class="px-4 py-2 bg-rose-500 hover:bg-rose-600 text-white font-semibold text-xs rounded-full transition">
+    + Keranjang
+</button>
+        </div>
+    </div>
+
+    <!-- PRODUK 7 -->
+    <div class="bg-white rounded-3xl border border-rose-100 shadow-sm hover:shadow-md transition overflow-hidden group flex flex-col justify-between">
+        <div>
+            <div class="relative bg-rose-50 overflow-hidden aspect-square flex items-center justify-center">
+                <img src="/facial wash/facial wash (3).png" alt="Acne Foaming" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" onerror="this.src='https://via.placeholder.com/400x400/fff1f2/e11d48?text=Foto+Produk+7'">
+            </div>
+            <div class="p-5">
+                <span class="text-xs text-rose-500 font-semibold uppercase tracking-wider">Facial Wash</span>
+                <h3 class="font-bold text-gray-800 text-lg mt-1 mb-1">Dexskin Acne Foaming Facial Wash</h3>
+                <p class="text-gray-500 text-xs line-clamp-2">Memperbaiki skin barrier dan meregenerasi sel kulit secara maksimal saat Anda tidur.</p>
+            </div>
+        </div>
+        <div class="p-5 pt-0 flex items-center justify-between mt-2 border-t border-rose-50/50">
+            <div>
+                <span class="text-xs text-gray-400 block line-through">Rp 210.000</span>
+                <span class="text-lg font-bold text-rose-600">Rp 165.000</span>
+            </div>
+           <button onclick="addToCart('Dexskin Acne Foaming Facial Wash', 165000)" class="px-4 py-2 bg-rose-500 hover:bg-rose-600 text-white font-semibold text-xs rounded-full transition">
+    + Keranjang
+</button>
+        </div>
+    </div>
+
+    <!-- PRODUK 8 -->
+    <div class="bg-white rounded-3xl border border-rose-100 shadow-sm hover:shadow-md transition overflow-hidden group flex flex-col justify-between">
+        <div>
+            <div class="relative bg-rose-50 overflow-hidden aspect-square flex items-center justify-center">
+                <img src="/toner/toner1.png" alt="Clarifying Toner" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" onerror="this.src='https://via.placeholder.com/400x400/fff1f2/e11d48?text=Foto+Produk+8'">
+            </div>
+            <div class="p-5">
+                <span class="text-xs text-rose-500 font-semibold uppercase tracking-wider">Toner</span>
+                <h3 class="font-bold text-gray-800 text-lg mt-1 mb-1">Dexskin Clarifying Toner</h3>
+                <p class="text-gray-500 text-xs line-clamp-2">Memperbaiki skin barrier dan meregenerasi sel kulit secara maksimal saat Anda tidur.</p>
+            </div>
+        </div>
+        <div class="p-5 pt-0 flex items-center justify-between mt-2 border-t border-rose-50/50">
+            <div>
+                <span class="text-xs text-gray-400 block line-through">Rp 210.000</span>
+                <span class="text-lg font-bold text-rose-600">Rp 165.000</span>
+            </div>
+          <button onclick="addToCart('Dexskin Clarifying Toner', 165000)" class="px-4 py-2 bg-rose-500 hover:bg-rose-600 text-white font-semibold text-xs rounded-full transition">
+    + Keranjang
+</button>
+        </div>
+    </div>
+
+    <!-- PRODUK 9 -->
+    <div class="bg-white rounded-3xl border border-rose-100 shadow-sm hover:shadow-md transition overflow-hidden group flex flex-col justify-between">
+        <div>
+            <div class="relative bg-rose-50 overflow-hidden aspect-square flex items-center justify-center">
+                <img src="/toner/toner2.png" alt="Hydrating Toner" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" onerror="this.src='https://via.placeholder.com/400x400/fff1f2/e11d48?text=Foto+Produk+9'">
+            </div>
+            <div class="p-5">
+                <span class="text-xs text-rose-500 font-semibold uppercase tracking-wider">Toner</span>
+                <h3 class="font-bold text-gray-800 text-lg mt-1 mb-1">Dexskin Hydrating Toner</h3>
+                <p class="text-gray-500 text-xs line-clamp-2">Memperbaiki skin barrier dan meregenerasi sel kulit secara maksimal saat Anda tidur.</p>
+            </div>
+        </div>
+        <div class="p-5 pt-0 flex items-center justify-between mt-2 border-t border-rose-50/50">
+            <div>
+                <span class="text-xs text-gray-400 block line-through">Rp 210.000</span>
+                <span class="text-lg font-bold text-rose-600">Rp 165.000</span>
+            </div>
+          <button onclick="addToCart('Dexskin Hydrating Toner', 165000)" class="px-4 py-2 bg-rose-500 hover:bg-rose-600 text-white font-semibold text-xs rounded-full transition">
+    + Keranjang
+</button>
+        </div>
+    </div>
+
+</div>
+            
+           
+           
+    </main>
+
+    <!-- ================= MODAL LOGIN & DIGITAL MEMBERSHIP CARD ================= -->
+    <div id="modal-login" class="fixed inset-0 bg-black/50 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
+        <div class="bg-white w-full max-w-md rounded-3xl p-6 md:p-8 shadow-2xl relative">
+            <!-- Tombol Close Modal -->
+            <button onclick="closeLoginModal()" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 text-xl font-bold p-2">✕</button>
+
+            <!-- FORM LOGIN -->
+            <div id="loginFormContainer">
+                <div class="text-center mb-6">
+                    <span class="text-3xl">💳</span>
+                    <h3 class="text-2xl font-bold text-gray-900 mt-2">Login Member</h3>
+                    <p class="text-gray-500 text-xs mt-1">Masukkan Email atau No HP terdaftar Anda</p>
+                </div>
+
+                <form onsubmit="handleLoginMember(event)" class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-1">Email / No HP</label>
+                        <input type="text" id="loginUser" required placeholder="contoh: arpa050803@gmail.com" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-rose-400">
+                    </div>
+
+                    <p id="loginErrorMsg" class="text-red-500 text-xs hidden text-center font-medium"></p>
+
+                    <button type="submit" id="btn-submit-login" class="w-full bg-rose-500 hover:bg-rose-600 text-white font-bold py-3 rounded-xl shadow-md shadow-rose-100 transition">
+                        Buka Kartu Digital
+                    </button>
+                </form>
+            </div>
+
+            <!-- TAMPILAN KARTU MEMBER DIGITAL -->
+            <div id="digitalCardContainer" class="hidden">
+                <div class="text-center mb-4">
+                    <span class="text-xs font-bold text-rose-600 bg-rose-50 px-3 py-1 rounded-full uppercase tracking-wider">Digital Membership Card</span>
+                </div>
+
+                <!-- DESAIN KARTU ELEGANT -->
+                <div class="bg-gradient-to-br from-rose-900 via-rose-800 to-gray-900 text-white p-6 rounded-2xl shadow-xl relative overflow-hidden border border-rose-400/30">
+                    <!-- Glow effect -->
+                    <div class="absolute -right-10 -bottom-10 w-32 h-32 bg-rose-500/20 rounded-full blur-2xl"></div>
+
+                    <div class="flex justify-between items-center border-b border-rose-300/20 pb-3 mb-4">
+                        <span class="font-bold tracking-wider text-sm flex items-center gap-1">🌸 ELEGANCE</span>
+                        <span class="bg-amber-400 text-gray-900 text-[10px] font-black px-2.5 py-0.5 rounded-full">VIP MEMBER</span>
+                    </div>
+
+                    <div class="flex justify-between items-end">
+                        <div>
+                            <p class="text-[10px] text-rose-200/70 tracking-widest uppercase">Nama Member</p>
+                            <p id="cardName" class="font-bold text-lg capitalize tracking-wide text-white mb-3">-</p>
+
+                            <p class="text-[10px] text-rose-200/70 tracking-widest uppercase">Member ID</p>
+                            <p id="cardId" class="font-mono text-sm font-semibold tracking-wider text-rose-200">-</p>
+                        </div>
+
+                        <!-- QR CODE CONTAINER -->
+                        <div class="bg-white p-1.5 rounded-xl shadow-inner">
+                            <img id="cardQr" src="" alt="QR Member" class="w-20 h-20 object-contain">
+                        </div>
+                    </div>
+                </div>
+
+                <button onclick="logoutMember()" class="w-full mt-5 bg-gray-100 hover:bg-gray-200 text-gray-700 font-semibold py-2.5 rounded-xl text-xs transition">
+                    Keluar / Cari Member Lain
+                </button>
+            </div>
+        </div>
+    </div>
+<!-- MODAL POPUP CHECKOUT -->
+<div id="checkoutModal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl relative border border-rose-100 animate-fade-in">
+        
+        <!-- Tombol Close (X) -->
+        <button onclick="closeCheckoutModal()" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 font-bold text-lg w-8 h-8 flex items-center justify-center rounded-full hover:bg-gray-100 transition">
+            ✕
+        </button>
+
+        <!-- Header Modal -->
+        <div class="text-center mb-5">
+            <span class="text-[10px] font-black text-rose-600 bg-rose-50 px-3 py-1 rounded-full uppercase tracking-wider">Form Pemesanan</span>
+            <h3 class="text-xl font-bold text-gray-800 mt-2">Detail Pesanan</h3>
+        </div>
+
+       <!-- Ringkasan Produk yang Dipilih & Counter Quantity -->
+<div class="bg-rose-50/50 p-4 rounded-2xl border border-rose-100 mb-5 space-y-3">
+    <div class="flex justify-between items-start">
+        <div>
+            <p id="checkoutProductName" class="font-bold text-gray-800 text-sm">-</p>
+            <p id="checkoutSinglePrice" class="text-[11px] text-gray-500">@ Rp 0</p>
+        </div>
+        <!-- TOTAL HARGA REAL-TIME -->
+        <div class="text-right">
+            <p class="text-[10px] text-gray-400 uppercase tracking-wider font-semibold">Total Bayar</p>
+            <p id="checkoutTotalPrice" class="font-bold text-rose-600 text-base">Rp 0</p>
+        </div>
+    </div>
+
+    <!-- COUNTER PENGATUR JUMLAH (+ / -) -->
+    <div class="flex items-center justify-between pt-2 border-t border-rose-100/60">
+        <span class="text-xs font-semibold text-gray-600">Jumlah Beli:</span>
+        <div class="flex items-center bg-white border border-rose-200 rounded-lg overflow-hidden shadow-sm">
+            <button type="button" onclick="changeQty(-1)" class="w-8 h-8 flex items-center justify-center text-rose-600 font-bold hover:bg-rose-50 active:bg-rose-100 transition">
+                -
+            </button>
+            <span id="checkoutQty" class="w-10 text-center text-xs font-bold text-gray-800">1</span>
+            <button type="button" onclick="changeQty(1)" class="w-8 h-8 flex items-center justify-center text-rose-600 font-bold hover:bg-rose-50 active:bg-rose-100 transition">
+                +
+            </button>
+        </div>
+    </div>
+</div>
+        <!-- Form Data Pembeli -->
+        <form id="checkoutForm" onsubmit="submitCheckout(event)" class="space-y-3">
+            <div>
+                <label class="block text-xs font-semibold text-gray-600 mb-1">Nama Lengkap</label>
+                <input type="text" id="custName" required placeholder="Contoh: Budi Santoso" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-xs focus:ring-2 focus:ring-rose-400 focus:outline-none">
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+                <div>
+                    <label class="block text-xs font-semibold text-gray-600 mb-1">Email</label>
+                    <input type="email" id="custEmail" required placeholder="nama@email.com" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-xs focus:ring-2 focus:ring-rose-400 focus:outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-gray-600 mb-1">No. WhatsApp</label>
+                    <input type="tel" id="custPhone" required placeholder="0812xxxx" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-xs focus:ring-2 focus:ring-rose-400 focus:outline-none">
+                </div>
+            </div>
+
+            <div>
+                <label class="block text-xs font-semibold text-gray-600 mb-1">Alamat Lengkap Pengiriman</label>
+                <textarea id="custAddress" required rows="2" placeholder="Jl. Mawar No. 12, Jakarta..." class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-xs focus:ring-2 focus:ring-rose-400 focus:outline-none"></textarea>
+            </div>
+
+            <button type="submit" id="btnSubmitCheckout" class="w-full mt-2 bg-rose-500 hover:bg-rose-600 text-white font-bold py-3 rounded-xl text-xs transition shadow-lg shadow-rose-200">
+                Konfirmasi & Bayar Sekarang
+            </button>
+        </form>
+
+    </div>
+</div>
+<!-- FLOATING CART BUTTON (Pojok Kanan Bawah) -->
+<button onclick="toggleCartModal()" class="fixed bottom-6 right-6 bg-rose-500 hover:bg-rose-600 text-white p-4 rounded-full shadow-2xl z-40 flex items-center justify-center transition transform hover:scale-110">
+    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+    </svg>
+    <!-- Badge Indicator Jumlah Item -->
+    <span id="cartBadge" class="absolute -top-1 -right-1 bg-amber-400 text-gray-900 font-bold text-xs w-5 h-5 rounded-full flex items-center justify-center hidden">0</span>
+</button>
+
+<!-- MODAL KERANJANG & CHECKOUT -->
+<div id="cartModal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl relative border border-rose-100 max-h-[90vh] flex flex-col">
+        
+        <!-- Header Modal -->
+        <div class="flex items-center justify-between pb-4 border-b border-rose-100">
+            <h3 class="text-lg font-bold text-gray-800">Keranjang Belanja 🛒</h3>
+            <button onclick="toggleCartModal()" class="text-gray-400 hover:text-gray-600 font-bold text-lg w-8 h-8 flex items-center justify-center rounded-full hover:bg-gray-100">✕</button>
+        </div>
+
+        <!-- Scrollable Area: List Item & Form -->
+        <div class="overflow-y-auto flex-1 my-4 pr-1 space-y-4">
+            
+            <!-- LIST ITEM KERANJANG -->
+            <div id="cartItemsContainer" class="space-y-3">
+                <!-- Diisi otomatis oleh JavaScript -->
+            </div>
+
+            <!-- TOTAL BAYAR -->
+            <div class="bg-rose-50/60 p-4 rounded-2xl flex justify-between items-center border border-rose-100 mt-4">
+                <span class="text-xs font-bold text-gray-600">Total Keseluruhan</span>
+                <span id="cartGrandTotal" class="text-lg font-bold text-rose-600">Rp 0</span>
+            </div>
+
+            <!-- FORM DATA PEMBELI -->
+            <form id="multiCheckoutForm" onsubmit="submitCartCheckout(event)" class="space-y-3 pt-2">
+                <h4 class="text-xs font-bold text-rose-500 uppercase tracking-wider">Informasi Pengiriman</h4>
+                
+                <div>
+                    <label class="block text-xs font-semibold text-gray-600 mb-1">Nama Lengkap</label>
+                    <input type="text" id="cartName" required placeholder="Contoh: Budi Santoso" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-xs focus:ring-2 focus:ring-rose-400 focus:outline-none">
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-600 mb-1">Email</label>
+                        <input type="email" id="cartEmail" required placeholder="nama@email.com" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-xs focus:ring-2 focus:ring-rose-400 focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-600 mb-1">No. WhatsApp</label>
+                        <input type="tel" id="cartPhone" required placeholder="0812xxxx" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-xs focus:ring-2 focus:ring-rose-400 focus:outline-none">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-gray-600 mb-1">Alamat Lengkap Pengiriman</label>
+                    <textarea id="cartAddress" required rows="2" placeholder="Jl. Mawar No. 12, Jakarta..." class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-xs focus:ring-2 focus:ring-rose-400 focus:outline-none"></textarea>
+                </div>
+
+                <button type="submit" id="btnSubmitCart" class="w-full mt-3 bg-rose-500 hover:bg-rose-600 text-white font-bold py-3 rounded-xl text-xs transition shadow-lg shadow-rose-200">
+                    Proses Pesanan Sekarang
+                </button>
+            </form>
+
+        </div>
+    </div>
+</div>
+    <!-- FOOTER -->
+    <footer class="bg-gray-900 text-gray-400 text-xs py-6 text-center border-t border-gray-800 mt-auto">
+        <p>&copy; 2026 Elegance Beauty Clinic. All rights reserved.</p>
+    </footer>
+
+    <!-- JAVASCRIPT SWITCH PAGE & AUTOMATION HANDLERS -->
+    <script>
+        // WEBHOOK URLS
+        const REGISTER_WEBHOOK_URL = 'https://n8n-tyq1.srv1819922.hstgr.cloud/webhook/register-member';
+        
+        // ⚠️ PASTE URL WEBHOOK N8N LOGIN MEMBER KAMU DI SINI:
+        const LOGIN_WEBHOOK_URL = 'https://n8n-tyq1.srv1819922.hstgr.cloud/webhook/login-member';
+
+        // SWAP PAGE
+        function showPage(pageName) {
+            const homePage = document.getElementById('page-home');
+            const registerPage = document.getElementById('page-register');
+            const productPage = document.getElementById('page-product');
+
+            const navHome = document.getElementById('nav-home');
+            const navProduct = document.getElementById('nav-product');
+
+            // Hide all pages first
+            homePage.classList.add('hidden');
+            registerPage.classList.add('hidden');
+            productPage.classList.add('hidden');
+
+            // Reset navbar active styles
+            if (navHome) navHome.className = "hover:text-rose-600 transition";
+            if (navProduct) navProduct.className = "hover:text-rose-600 transition";
+
+            if (pageName === 'register') {
+                registerPage.classList.remove('hidden');
+            } else if (pageName === 'product') {
+                productPage.classList.remove('hidden');
+                if (navProduct) navProduct.className = "text-rose-600 font-semibold hover:text-rose-700 transition";
+            } else {
+                homePage.classList.remove('hidden');
+                if (navHome) navHome.className = "text-rose-600 font-semibold hover:text-rose-700 transition";
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // MODAL LOGIN CONTROL
+        function openLoginModal() {
+            document.getElementById('modal-login').classList.remove('hidden');
+            document.getElementById('modal-login').classList.add('flex');
+        }
+
+        function closeLoginModal() {
+            document.getElementById('modal-login').classList.add('hidden');
+            document.getElementById('modal-login').classList.remove('flex');
+        }
+
+        // HANDLE REGISTER MEMBER
+        async function handleRegister(e) {
+            e.preventDefault();
+
+            const formData = {
+                fullName: document.getElementById('fullName').value,
+                birthDate: document.getElementById('birthDate').value,
+                gender: document.getElementById('gender').value,
+                phone: document.getElementById('phone').value,
+                email: document.getElementById('email').value,
+                address: document.getElementById('address').value,
+                password: document.getElementById('password').value
+            };
+
+            const confirmPass = document.getElementById('confirmPassword').value;
+            if (formData.password !== confirmPass) {
+                alert('Password dan Konfirmasi Password tidak cocok!');
+                return;
+            }
+
+            const btnSubmit = document.getElementById('btn-submit-register');
+            btnSubmit.innerText = 'Mengirim Data...';
+            btnSubmit.disabled = true;
+
+            try {
+                const response = await fetch(REGISTER_WEBHOOK_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(formData)
+                });
+
+                if (response.ok) {
+                    alert('Registrasi Berhasil! Silakan cek Email Anda.');
+                    document.getElementById('registerForm').reset();
+                    showPage('home');
+                } else {
+                    alert('Gagal mengirim data. Silakan coba lagi.');
+                }
+            } catch (error) {
+                console.error('Error register:', error);
+                alert('Terjadi kesalahan koneksi ke server.');
+            } finally {
+                btnSubmit.innerText = 'Daftar Member';
+                btnSubmit.disabled = false;
+            }
+        }
+
+        // HANDLE LOGIN & GET DIGITAL CARD
+        async function handleLoginMember(e) {
+            e.preventDefault();
+            const inputUser = document.getElementById('loginUser').value.trim();
+            const errorMsg = document.getElementById('loginErrorMsg');
+            const btnSubmit = document.getElementById('btn-submit-login');
+
+            errorMsg.classList.add('hidden');
+            btnSubmit.innerText = 'Mengecek...';
+            btnSubmit.disabled = true;
+
+            try {
+                const response = await fetch(LOGIN_WEBHOOK_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ emailOrPhone: inputUser })
+                });
+
+                const result = await response.json();
+
+                if (result.status === 'success') {
+                    const member = result.data;
+
+                    // Isi data ke kartu
+                    document.getElementById('cardName').innerText = member['Nama Lengkap'] || '-';
+                    document.getElementById('cardId').innerText = member['Member ID'] || '-';
+                    document.getElementById('cardQr').src = member['Kode QR'] || '';
+
+                    // Sembunyikan Form Login, Tampilkan Kartu
+                    document.getElementById('loginFormContainer').classList.add('hidden');
+                    document.getElementById('digitalCardContainer').classList.remove('hidden');
+                } else {
+                    errorMsg.innerText = result.message || 'Member tidak ditemukan.';
+                    errorMsg.classList.remove('hidden');
+                }
+            } catch (error) {
+                console.error('Error login:', error);
+                errorMsg.innerText = 'Gagal terhubung ke server n8n.';
+                errorMsg.classList.remove('hidden');
+            } finally {
+                btnSubmit.innerText = 'Buka Kartu Digital';
+                btnSubmit.disabled = false;
+            }
+        }
+
+        // LOGOUT/RESET MODAL
+        function logoutMember() {
+            document.getElementById('loginFormContainer').classList.remove('hidden');
+            document.getElementById('digitalCardContainer').classList.add('hidden');
+            document.getElementById('loginUser').value = '';
+        }
+
+     
+// Array Keranjang Utama
+let cart = [];
+
+// 1. Fungsi Tambah Produk ke Keranjang
+function addToCart(nama, harga) {
+    const existingIndex = cart.findIndex(item => item.nama === nama);
+
+    if (existingIndex > -1) {
+        // Jika produk sudah ada di keranjang, tambah quantity-nya
+        cart[existingIndex].qty += 1;
+    } else {
+        // Jika belum ada, masukkan produk baru
+        cart.push({
+            nama: nama,
+            hargaSatuan: harga,
+            qty: 1
+        });
+    }
+
+    updateCartUI();
+    alert(`"${nama}" berhasil ditambahkan ke keranjang!`);
+}
+
+// 2. Ubah Jumlah Item (+ / -) di Keranjang
+function updateCartQty(index, change) {
+    cart[index].qty += change;
+    
+    // Jika qty jadi 0, hapus dari keranjang
+    if (cart[index].qty <= 0) {
+        cart.splice(index, 1);
+    }
+
+    updateCartUI();
+}
+
+// 3. Render Tampilan UI Keranjang & Badge Count
+function updateCartUI() {
+    const container = document.getElementById('cartItemsContainer');
+    const badge = document.getElementById('cartBadge');
+    const grandTotalEl = document.getElementById('cartGrandTotal');
+
+    // Hitung total item & total harga
+    let totalItems = 0;
+    let grandTotal = 0;
+    container.innerHTML = '';
+
+    if (cart.length === 0) {
+        container.innerHTML = `<p class="text-center text-xs text-gray-400 py-6">Keranjang belanja kamu masih kosong.</p>`;
+        badge.classList.add('hidden');
+    } else {
+        cart.forEach((item, index) => {
+            const totalHargaItem = item.hargaSatuan * item.qty;
+            grandTotal += totalHargaItem;
+            totalItems += item.qty;
+
+            container.innerHTML += `
+                <div class="flex items-center justify-between p-3 bg-gray-50 rounded-xl border border-gray-100">
+                    <div>
+                        <p class="font-bold text-gray-800 text-xs">${item.nama}</p>
+                        <p class="text-[10px] text-gray-500">@ Rp ${item.hargaSatuan.toLocaleString('id-ID')} x ${item.qty}</p>
+                        <p class="text-xs font-semibold text-rose-600 mt-0.5">Rp ${totalHargaItem.toLocaleString('id-ID')}</p>
+                    </div>
+                    <div class="flex items-center bg-white border border-rose-200 rounded-lg overflow-hidden">
+                        <button type="button" onclick="updateCartQty(${index}, -1)" class="w-6 h-6 flex items-center justify-center text-rose-600 font-bold hover:bg-rose-50 text-xs">-</button>
+                        <span class="w-6 text-center text-xs font-bold text-gray-800">${item.qty}</span>
+                        <button type="button" onclick="updateCartQty(${index}, 1)" class="w-6 h-6 flex items-center justify-center text-rose-600 font-bold hover:bg-rose-50 text-xs">+</button>
+                    </div>
+                </div>
+            `;
+        });
+
+        badge.innerText = totalItems;
+        badge.classList.remove('hidden');
+    }
+
+    grandTotalEl.innerText = 'Rp ' + grandTotal.toLocaleString('id-ID');
+}
+
+// 4. Buka / Tutup Modal Keranjang
+function toggleCartModal() {
+    document.getElementById('cartModal').classList.toggle('hidden');
+}
+
+// 5. Submit Multi-Item Order ke n8n
+async function submitCartCheckout(e) {
+    e.preventDefault();
+
+    if (cart.length === 0) {
+        alert("Keranjang kamu masih kosong!");
+        return;
+    }
+
+    const grandTotal = cart.reduce((sum, item) => sum + (item.hargaSatuan * item.qty), 0);
+
+    // 1. Kumpulkan Data Pesanan
+    const orderData = {
+        items: cart,
+        totalBayar: grandTotal,
+        namaCustomer: document.getElementById('cartName').value,
+        emailCustomer: document.getElementById('cartEmail').value,
+        phoneCustomer: document.getElementById('cartPhone').value,
+        alamatCustomer: document.getElementById('cartAddress').value,
+        tanggal: new Date().toISOString()
+    };
+
+    // Ubah tombol jadi loading state
+    const btnSubmit = document.getElementById('btnSubmitCart');
+    btnSubmit.innerText = "Memproses Pesanan...";
+    btnSubmit.disabled = true;
+
+    try {
+        // 2. Kirim Data ke Webhook n8n
+        // GANTI URL DI BAWAH DENGAN URL WEBHOOK N8N KAMU!
+        const response = await fetch('https://n8n-tyq1.srv1819922.hstgr.cloud/webhook/checkout-skincare', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify(orderData)
+        });
+
+        if (response.ok) {
+            alert(`Terima kasih ${orderData.namaCustomer}!\nPesanan kamu berhasil dibuat dan sedang diproses.`);
+            
+            // Reset Keranjang & Form
+            cart = [];
+            updateCartUI();
+            toggleCartModal();
+            document.getElementById('multiCheckoutForm').reset();
+        } else {
+            alert("Gagal mengirim pesanan. Silakan coba lagi.");
+        }
+    } catch (error) {
+        console.error("Error:", error);
+        alert("Terjadi kesalahan koneksi ke server.");
+    } finally {
+        btnSubmit.innerText = "Proses Pesanan Sekarang";
+        btnSubmit.disabled = false;
+    }
+}
+
+    </script>
+</body>
+</html>
